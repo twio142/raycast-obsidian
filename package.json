@@ -1,0 +1,169 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "obsidian",
+  "title": "Obsidian",
+  "description": "Search notes, tags, tasks, bookmarks, workspaces, vaults and plugins. Uses the Obsidian CLI when the vault is open, the filesystem when it isn't.",
+  "icon": "icon.png",
+  "author": "twio142",
+  "license": "MIT",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "commands": [
+    {
+      "name": "search-notes",
+      "title": "Search Notes",
+      "description": "Search note titles and contents.",
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "primaryAction",
+          "title": "Primary Action for Notes",
+          "description": "What Enter does on a note.",
+          "type": "dropdown",
+          "default": "open",
+          "required": false,
+          "data": [
+            {
+              "title": "Open in Obsidian",
+              "value": "open"
+            },
+            {
+              "title": "Quick Look",
+              "value": "quicklook"
+            }
+          ]
+        },
+        {
+          "name": "contentSearch",
+          "title": "Content Search",
+          "label": "Search note contents",
+          "description": "Search the lines of every note with rg in Search Notes.",
+          "type": "checkbox",
+          "default": true,
+          "required": false
+        },
+        {
+          "name": "rgPath",
+          "title": "rg Path",
+          "description": "Defaults to /opt/homebrew/bin/rg, then /usr/local/bin/rg, then rg from PATH.",
+          "type": "textfield",
+          "required": false
+        },
+        {
+          "name": "pinyin",
+          "title": "Pinyin",
+          "label": "Match note titles by pinyin",
+          "description": "Match Chinese note titles by full pinyin and initials.",
+          "type": "checkbox",
+          "default": false,
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "search-tags",
+      "title": "Search Tags",
+      "description": "Search tags in the active vault. Needs the Obsidian CLI.",
+      "mode": "view"
+    },
+    {
+      "name": "search-tasks",
+      "title": "Search Tasks",
+      "description": "Search and toggle tasks in the active vault. Needs the Obsidian CLI.",
+      "mode": "view"
+    },
+    {
+      "name": "search-bookmarks",
+      "title": "Search Bookmarks",
+      "description": "Search Obsidian bookmarks.",
+      "mode": "view"
+    },
+    {
+      "name": "search-workspaces",
+      "title": "Search Workspaces",
+      "description": "Search and load workspaces.",
+      "mode": "view"
+    },
+    {
+      "name": "search-vaults",
+      "title": "Search Vaults",
+      "description": "Search and open vaults.",
+      "mode": "view"
+    },
+    {
+      "name": "search-plugins",
+      "title": "Search Plugins",
+      "description": "Search installed and community plugins.",
+      "mode": "view"
+    },
+    {
+      "name": "create-note",
+      "title": "Create Note",
+      "description": "Create a note.",
+      "mode": "view",
+      "preferences": [
+        {
+          "name": "openAfterCreate",
+          "title": "After Creating",
+          "label": "Open the note in Obsidian",
+          "description": "Open the new note in Obsidian after creating it.",
+          "type": "checkbox",
+          "default": true,
+          "required": false
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "vaultPaths",
+      "title": "Vault Paths",
+      "description": "Comma-separated vault folders. Defaults to every vault Obsidian knows (obsidian.json).",
+      "type": "textfield",
+      "required": false
+    },
+    {
+      "name": "configFolder",
+      "title": "Config Folder Name",
+      "description": "The vault's config folder.",
+      "type": "textfield",
+      "default": ".obsidian",
+      "required": false
+    },
+    {
+      "name": "excludedFolders",
+      "title": "Excluded Folders",
+      "description": "Comma-separated, vault-relative folders to leave out, in addition to Obsidian's own excluded files.",
+      "type": "textfield",
+      "required": false
+    },
+    {
+      "name": "cliPath",
+      "title": "Obsidian CLI Path",
+      "description": "Defaults to the CLI bundled with Obsidian (macOS), else `obsidian` from PATH.",
+      "type": "textfield",
+      "required": false
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.15.1",
+    "@raycast/utils": "^2.3.3",
+    "fast-glob": "^3.3.3",
+    "pinyin-pro": "^3.29.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  },
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build -e dist",
+    "typecheck": "tsc --noEmit"
+  }
+}
