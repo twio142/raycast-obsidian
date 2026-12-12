@@ -9,6 +9,7 @@ import { notesFromPaths } from "./lib/notes";
 import { Vault } from "./lib/vaults";
 
 interface Tag {
+  /** Tag name without the leading `#`. */
   tag: string;
   /** Vault-relative paths of the notes with the tag. */
   paths: string[];
@@ -25,7 +26,9 @@ const NOTE_TAGS_EXPR = `app.vault.getMarkdownFiles().map(f => {
   if (typeof t === "string") t = t.split(/[,\\s]+/);
   if (!Array.isArray(t)) t = [];
   const tags = (c.tags || []).map(x => x.tag)
-    .concat(t.filter(x => typeof x === "string" && x).map(x => x.startsWith("#") ? x : "#" + x));
+    .concat(t.filter(x => typeof x === "string" && x))
+    .map(x => x.replace(/^#/, ""))
+    .filter(x => x);
   return [f.path, tags];
 }).filter(x => x[1].length > 0)`.replace(/\s*\n\s*/g, " ");
 
